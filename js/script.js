@@ -79,4 +79,36 @@ document.addEventListener('DOMContentLoaded', function () {
 
     startAutoplay();
   }
+
+  var storySlider = document.querySelector('.story-slider');
+  if (storySlider) {
+    var storyPhotos = storySlider.querySelectorAll('.story-slides img');
+    var storyControls = storySlider.querySelector('.story-controls');
+    var playback = storyControls.querySelector('[data-story-playback]');
+    var nextPhoto = storyControls.querySelector('[data-story-next]');
+    var photoIndex = 0;
+    var storyTimer;
+
+    function showNextPhoto() {
+      storyPhotos[photoIndex].hidden = true;
+      photoIndex = (photoIndex + 1) % storyPhotos.length;
+      storyPhotos[photoIndex].hidden = false;
+    }
+
+    function setStoryAutoplay(playing) {
+      clearInterval(storyTimer);
+      storyTimer = playing ? setInterval(showNextPhoto, 1000) : null;
+      playback.textContent = playing ? 'Pause' : 'Play';
+    }
+
+    playback.addEventListener('click', function () {
+      setStoryAutoplay(storyTimer === null);
+    });
+    nextPhoto.addEventListener('click', function () {
+      setStoryAutoplay(false);
+      showNextPhoto();
+    });
+    storyControls.hidden = false;
+    setStoryAutoplay(!window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
 });
