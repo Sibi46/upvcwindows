@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://upvcwindows.vercel.app/sitemap.xml
